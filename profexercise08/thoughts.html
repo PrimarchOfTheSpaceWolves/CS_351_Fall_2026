@@ -93,14 +93,14 @@
                         const vcnt = util.countVowels(this.person.name);
                         const vowelString = ` You have ${vcnt} vowels in your name.`
 
-                        const foodString = " Your favorite foods: "
-                                             + this.person.favFoods.join(", ")
-                                             + ".";
+                        //const foodString = " Your favorite foods: "
+                        //                     + this.person.favFoods.join(", ")
+                        //                     + ".";
 
                         // Compile final output
                         let finalString = birthString + ancientString 
                                             + termsString + renString
-                                            + vowelString + foodString;
+                                            + vowelString;
                         if(this.isShouting) {
                             finalString = finalString.toUpperCase();
                         }
@@ -108,10 +108,28 @@
                         return finalString;
                     },
 
+                    renderFavorites() {
+                        const list = document.getElementById("favorites");
+                        list.replaceChildren();
+                        if(this.person.favFoods.length > 0) {
+                            for(const food of this.person.favFoods) {
+                                const item = document.createElement("li");
+                                item.textContent = food;
+                                list.append(item);
+                            }
+                        }
+                        else {
+                            const item = document.createElement("li");
+                            item.textContent = "No favorite foods.";
+                            list.append(item);
+                        }
+                    },
+
                     render() {
                         const thoughts = this.buildThoughts();
                         thoughtElement.textContent = thoughts;
                         thoughtElement.classList.toggle("shouting", this.isShouting);
+                        this.renderFavorites();
                     },
 
                     toggleShouting() {
@@ -135,7 +153,9 @@
             </script>
             <button id="toggleShouting" type="button">Toggle Shouting</button>
             <h2 id="greeting"></h2>
-            <p id="thoughts"></p>            
+            <p id="thoughts"></p> 
+            <h3>Favorite Foods</h3>   
+            <ul id="favorites"></ul>        
         </main>
     </body>
 </html>
