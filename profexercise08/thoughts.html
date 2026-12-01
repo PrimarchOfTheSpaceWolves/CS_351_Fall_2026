@@ -127,8 +127,12 @@
                     thoughtsView.toggleShouting.bind(thoughtsView)
                 );
 
+                document.getElementById("greeting").textContent
+                 = `Hear the thoughts of ${person.name}!`;
+
             </script>
             <button id="toggleShouting" type="button">Toggle Shouting</button>
+            <h2 id="greeting"></h2>
             <p id="thoughts"></p>            
         </main>
     </body>
