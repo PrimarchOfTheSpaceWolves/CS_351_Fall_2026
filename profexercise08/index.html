@@ -24,7 +24,7 @@
                 
                 <div class="form-element">
                     <label for="favorites">Favorite Foods:</label>
-                    <input type="text" id="favorites" name="favorites">
+                    <input type="text" id="favorites" name="favorites" data-fav-foods="favorites">
                 </div>
                 
                 <div class="form-element">
@@ -73,6 +73,9 @@
                         const myInput = e.querySelector("input");
                         console.log(`- ${myInput.id}`);
                     });
+
+                    const favElem = document.getElementById("favorites");
+                    console.log("Fav:", favElem.dataset.favFoods);
                 </script>
 
                 <div class="submit-area">

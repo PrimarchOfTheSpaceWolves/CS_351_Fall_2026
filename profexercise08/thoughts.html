@@ -5,6 +5,7 @@
         <meta name="viewport"
                 content="width=device-width, initial-scale=1.0">
         <title>Thoughts</title>
+        <link rel="stylesheet" href="css/thoughts.css">
         <script src="js/classic.js"></script>
     </head>
     <body>
@@ -110,6 +111,7 @@
                     render() {
                         const thoughts = this.buildThoughts();
                         thoughtElement.textContent = thoughts;
+                        thoughtElement.classList.toggle("shouting", this.isShouting);
                     },
 
                     toggleShouting() {
