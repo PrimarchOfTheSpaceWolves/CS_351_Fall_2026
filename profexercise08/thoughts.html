@@ -167,12 +167,34 @@
                     }
                 )
 
+                const foodForm = document.getElementById("addFoodForm");
+                foodForm.addEventListener("submit",
+                    (e) => {
+                        e.preventDefault();
+                        const foodInput = foodForm.querySelector("input");
+                        let food = foodInput.value;
+                        food = food.trim();                        
+                        if(food.length > 0) {
+                            thoughtsView.person.favFoods.push(food);
+                            thoughtsView.renderFavorites();
+                            foodInput.value = "";
+                            foodInput.focus();
+                        }
+                    }
+                );
+
             </script>
             <button id="toggleShouting" type="button">Toggle Shouting</button>
             <h2 id="greeting"></h2>
             <p id="thoughts"></p> 
             <h3>Favorite Foods</h3>   
-            <ul id="favorites"></ul>        
+            <ul id="favorites"></ul>  
+            
+            <form id="addFoodForm">
+                <label for="newFood">Add a favorite:</label>
+                <input type="text" id="newFood">
+                <button type="submit">Add</button>
+            </form>
         </main>
     </body>
 </html>
