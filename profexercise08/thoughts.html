@@ -183,6 +183,18 @@
                     }
                 );
 
+                document.addEventListener("keydown",
+                    (e) => {
+                        if(e.target.closest("input, textarea")) {
+                            return;
+                        }
+
+                        if(e.key === "s" || e.key === "S") {
+                            thoughtsView.toggleShouting();
+                        }
+                    }
+                )
+
             </script>
             <button id="toggleShouting" type="button">Toggle Shouting</button>
             <h2 id="greeting"></h2>
