@@ -5,6 +5,7 @@
         <meta name="viewport"
                 content="width=device-width, initial-scale=1.0">
         <title>Personal Data</title>
+        <link rel="stylesheet" href="css/thoughts.css">
     </head>
     <body>
         <header>
@@ -34,6 +35,7 @@
                         all terms and conditions, and we can sell your
                         information on the web to make great profit.
                     </label>
+                    <p class="error" hidden>You MUST accept the terms!</p>
                 </div>
 
                 <div class="form-element">
@@ -90,6 +92,32 @@
 
                     const favElem = document.getElementById("favorites");
                     console.log("Fav:", favElem.dataset.favFoods);
+
+                    const form = document.querySelector("form");
+                    const terms = form.elements.terms;
+                    const termsDiv = terms.closest(".form-element");
+                    const termsError = termsDiv.querySelector(".error");
+
+                    form.addEventListener("submit",
+                        (e) => {
+                            if(!terms.checked) {
+                                e.preventDefault();
+                                termsError.hidden = false;
+                                termsDiv.classList.toggle("invalid", true);
+                                terms.focus();
+                            }
+                        }
+                    )
+
+                    terms.addEventListener("change",
+                        () => {
+                            if(terms.checked) {
+                                termsError.hidden = true;
+                                termsDiv.classList.toggle("invalid", false);
+                            }
+                        }
+                    )
+
                 </script>
 
                 <div class="submit-area">
