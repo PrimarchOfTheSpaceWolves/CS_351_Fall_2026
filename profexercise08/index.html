@@ -15,6 +15,7 @@
                 <div class="form-element">
                     <label for="name">Name:</label>
                     <input type="text" id="name" name="name">
+                    <p id="namePreview"></p>
                 </div>
 
                 <div class="form-element">
@@ -51,6 +52,19 @@
                 </div>
 
                 <script type="module">
+                    import * as util from "./js/utils.js";
+
+                    const nameInput = document.getElementById("name");
+
+                    function updatePreview() {                        
+                        const namePreview = document.getElementById("namePreview");
+                        const fullName = util.processFullName(nameInput.value);
+                        namePreview.textContent = `You shall be known as: ${fullName}!`;
+                    }
+
+                    nameInput.addEventListener("input", updatePreview);
+                    window.addEventListener("pageshow", updatePreview);
+
                     //const section = document.getElementById("majorSection");
                     //const student = document.getElementById("student");
                     //const major = document.getElementById("major");
