@@ -61,3 +61,7 @@ Experiments with basic JavaScript (professor edition).
 ### profexercise07
 
 Experiments with more advanced JavaScript (professor edition).
+
+### profexercise08
+
+Experiments with DOM manipulation and events (professor edition).
