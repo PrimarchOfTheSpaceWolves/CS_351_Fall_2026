@@ -20,7 +20,8 @@
     "p05": "serve profexercise05",
     "p06": "serve profexercise06",
     "p07": "serve profexercise07",
-    "p08": "serve profexercise08"
+    "p08": "serve profexercise08",
+    "p09": "serve profexercise09/public"
   },
   "dependencies": {
     "express": "^5.2.1"
