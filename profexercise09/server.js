@@ -11,6 +11,8 @@ let guests = [
 let nextId = 3;
 
 app.use(express.static(path.join(__dirname, "public"), { extensions: ["html"] }));
+app.use(express.json());
+app.use(express.urlencoded())
 
 app.get("/api/guests", (req,res) => {
     res.json(guests);
