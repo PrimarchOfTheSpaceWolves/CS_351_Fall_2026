@@ -16,6 +16,7 @@
             <script type="module">
                 import * as util from "./js/utils.js";
                 import {Person, Student} from "./js/person.js";
+                import * as api from "./js/api.js";
 
                 const params = new URLSearchParams(window.location.search);
                 let fullName = params.get("name");
@@ -195,6 +196,25 @@
                     }
                 )
 
+                const signButton = document.getElementById("signGuestbook");
+                const guestStatus = document.getElementById("guestStatus");
+
+                signButton.addEventListener("click", async () => {
+                    // POST is not idempotent -> disable so a double-click can't sign twice
+                    signButton.disabled = true;
+                    guestStatus.textContent = "Signing...";
+                    try {
+                        const guest = await api.addGuest({
+                            name: thoughtsView.person.name,
+                            favFoods: thoughtsView.person.favFoods
+                        });
+                        guestStatus.textContent = "Signed! You are guest #" + guest.id;
+                    } catch (err) {
+                        guestStatus.textContent = "Error: " + err.message;
+                        signButton.disabled = false;
+                    }
+                });
+
             </script>
             <button id="toggleShouting" type="button">Toggle Shouting</button>
             <h2 id="greeting"></h2>
@@ -207,6 +227,13 @@
                 <input type="text" id="newFood">
                 <button type="submit">Add</button>
             </form>
+
+            <h3>Guestbook</h3>
+            <button id="signGuestbook" type="button">
+                Sign the Guestbook
+            </button>
+            <p id="guestStatus"></p>
+            <p><a href="guestbook">View the Guestbook</a></p>
         </main>
     </body>
 </html>
