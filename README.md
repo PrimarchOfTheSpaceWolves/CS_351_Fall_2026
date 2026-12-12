@@ -65,3 +65,7 @@ Experiments with more advanced JavaScript (professor edition).
 ### profexercise08
 
 Experiments with DOM manipulation and events (professor edition).
+
+### profexercise09
+
+Runs an Express server with a JSON API and pages that use fetch().  Also includes some demos (professor edition).
