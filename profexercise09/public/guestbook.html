@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport"
+                content="width=device-width, initial-scale=1.0">
+        <title>Guestbook</title>
+        <link rel="stylesheet" href="css/thoughts.css">
+    </head>
+    <body>
+        <header>
+            <h1>Guestbook</h1>
+        </header>
+        <main>
+            <form id="searchForm">
+                <label for="food">Search by food:</label>
+                <input type="search" id="food" name="food">
+                <button type="submit">Search</button>
+            </form>
+            <p id="status"></p>
+            <ul id="guests"></ul>
+            <p><a href="/">Back to the form</a></p>
+        </main>
+        <script type="module">
+            import * as api from "./js/api.js";
+
+            const statusEl = document.getElementById("status");
+            const listEl = document.getElementById("guests");
+            const searchForm = document.getElementById("searchForm");
+
+            let guests = [];
+
+            function render() {
+                listEl.replaceChildren();
+                for (const guest of guests) {
+                    const li = document.createElement("li");
+                    li.dataset.id = guest.id;
+
+                    const foods = guest.favFoods.length > 0
+                        ? guest.favFoods.join(", ")
+                        : "no favorites";
+                    // textContent FIRST (it replaces all children), then the button
+                    li.textContent = `${guest.name} (${foods}) `;
+
+                    const removeButton = document.createElement("button");
+                    removeButton.type = "button";
+                    removeButton.className = "remove";
+                    removeButton.textContent = "Remove";
+                    li.append(removeButton);
+
+                    listEl.append(li);
+                }
+                statusEl.textContent = "Guests: " + guests.length;
+            }
+
+            async function loadGuests() {
+                statusEl.textContent = "Loading...";
+                try {
+                    guests = await api.getGuests(searchForm.elements.food.value.trim());
+                    render();
+                } catch (err) {
+                    statusEl.textContent = `Error: ${err.message}`;
+                }
+            }
+
+            // ONE listener for every Remove button (event delegation)
+            listEl.addEventListener("click", async (event) => {
+                const button = event.target.closest("button.remove");
+                if (!button) return;
+
+                const li = button.closest("li");
+                const id = Number(li.dataset.id);
+                button.disabled = true;
+
+                try {
+                    await api.removeGuest(id);
+                    // Only change OUR array AFTER the server said yes
+                    guests = guests.filter(g => g.id !== id);
+                    render();
+                } catch (err) {
+                    statusEl.textContent = `Error: ${err.message}`;
+                    button.disabled = false;
+                }
+            });
+
+            searchForm.addEventListener("submit", (e) => {
+                e.preventDefault();
+                loadGuests();
+            });
+
+            loadGuests();
+        </script>
+    </body>
+</html>

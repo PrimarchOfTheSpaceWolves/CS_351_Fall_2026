@@ -1,0 +1,67 @@
+### List all guests
+GET http://localhost:3000/api/guests
+
+### Guest 1
+GET http://localhost:3000/api/guests/1
+
+### A guest that does NOT exist (404)
+GET http://localhost:3000/api/guests/99
+
+### Not a number (404)
+GET http://localhost:3000/api/guests/bob
+
+### Sign the guestbook (send twice -> two guests)
+POST http://localhost:3000/api/guests
+Content-Type: application/json
+
+{ "name": "Carol Diaz", "favFoods": ["Ramen"] }
+
+### FAIL 400: empty name
+POST http://localhost:3000/api/guests
+Content-Type: application/json
+
+{ "name": "", "favFoods": [] }
+
+### FAIL 400: no favFoods
+POST http://localhost:3000/api/guests
+Content-Type: application/json
+
+{ "name": "Dave" }
+
+### FAIL 400: favFoods are not strings
+POST http://localhost:3000/api/guests
+Content-Type: application/json
+
+{ "name": "Dave", "favFoods": [1, 2, 3] }
+
+### FAIL 400: no Content-Type -> express.json() does not parse -> "name is required"
+POST http://localhost:3000/api/guests
+
+{ "name": "Carol Diaz", "favFoods": ["Ramen"] }
+
+### Remove a guest (send twice -> 204, then 404)
+DELETE http://localhost:3000/api/guests/2
+
+### Unknown route -> 404 with OUR JSON
+GET http://localhost:3000/api/nope
+
+### Broken JSON -> 400 from the error handler
+POST http://localhost:3000/api/guests
+Content-Type: application/json
+
+{ "name": oops }
+
+### Search by food
+GET http://localhost:3000/api/guests?food=piz
+
+### Search is case-insensitive
+GET http://localhost:3000/api/guests?food=PIZZA
+
+### No matches -> 200 with []
+GET http://localhost:3000/api/guests?food=broccoli
+
+### FAIL 400: name longer than 50 characters
+POST http://localhost:3000/api/guests
+Content-Type: application/json
+
+{ "name": "ThisNameIsWayTooLongToBeAcceptedByOurServerValidation", "favFoods": [] }
